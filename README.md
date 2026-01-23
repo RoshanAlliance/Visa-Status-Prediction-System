@@ -187,3 +187,124 @@ Use identified high-impact features in Milestone 3 (Model Development)
 Apply outlier-resistant modeling techniques
 
 Incorporate geographic and seasonal patterns into predictive features
+
+
+AI Enabled Visa Status Prediction & Time Estimator
+
+Milestone 3 & 4: Modeling and Application Deployment
+
+📌 Project Overview
+
+This project utilizes historical visa application data to build an AI-powered tool that provides applicants with two key insights:
+
+Processing Time Estimation: Predicting the number of days a decision will take.
+
+Status Probability: Estimating the likelihood of a "Certified" (Approved) vs. "Denied" outcome.
+
+🧠 Milestone 3: Predictive Modeling
+
+Approach
+
+We trained two separate Machine Learning models using the Random Forest algorithm, known for its robustness against overfitting and ability to handle complex interactions between features (like State + Job Title).
+
+1. Regression Model (Time Estimator)
+
+Goal: Predict PROCESSING_TIME_DAYS.
+
+Algorithm: Random Forest Regressor (n_estimators=100).
+
+Input Features: * PW_WAGE (Salary)
+
+IS_PEAK_SEASON (Seasonal Flag)
+
+STATE_AVG_WAIT (Target Encoded State Data)
+
+JOB_GROUP_AVG_WAIT (Target Encoded Job Data)
+
+Performance Metric: Mean Absolute Error (MAE).
+
+2. Classification Model (Status Predictor)
+
+Goal: Predict CASE_STATUS (Certified/Denied).
+
+Algorithm: Random Forest Classifier.
+
+Output: Probability Score (e.g., "65% Chance of Approval").
+
+Performance Metric: Accuracy Score.
+
+📂 Artifacts Saved
+
+The trained "brains" of the AI were serialized and stored for the web app:
+
+visa_time_model.pkl (Regression)
+
+visa_status_model.pkl (Classification)
+
+*_encoder.pkl (Label Encoders for Education, Skills, Status)
+
+💻 Milestone 4: Web Application (Streamlit)
+
+Features
+
+User-Friendly Interface: Built with Streamlit for a responsive, clean UI.
+
+Smart Inputs: Dropdowns for States and Job Categories that dynamically map to backend analytics.
+
+Confidence Meter: Instead of a binary "Yes/No", the app displays a dynamic progress bar showing the probability of approval.
+
+Real-Time Processing: Calculates "Peak Season" logic instantly based on the selected submission month.
+
+File Structure
+
+app.py: The main application source code.
+
+models/: Directory containing the .pkl files.
+
+Enhanced_Visa_Dataset.csv: Reference data for calculating real-time averages.
+
+🚀 Deployment Guide (Google Colab)
+
+To run this application in a cloud environment like Google Colab, follow these steps strictly.
+
+Step 1: Get the Tunnel Password
+
+The app runs on a secure tunnel. You will be asked for a Tunnel Password.
+Run this command in a Colab cell to retrieve it:
+
+!wget -q -O - ipv4.icanhazip.com
+
+
+Copy the IP address that appears (e.g., 34.125.x.x).
+
+Step 2: Start the Server
+
+Run the following command to start the Streamlit server in the background:
+
+!streamlit run app.py &>/content/logs.txt &
+
+
+Step 3: Open the Public Link
+
+Run this command to expose the local server to the internet:
+
+!npx localtunnel --port 8501
+
+
+Click the link labeled your-url.loca.lt in the output.
+
+A website will open asking for a "Tunnel Password".
+
+Paste the IP Address you copied in Step 1.
+
+Click Submit.
+
+🎉 Success!
+
+The AI Visa Prediction Tool is now live and ready to test.
+
+🛡️ Troubleshooting
+
+"Submit" Button Missing? Ensure the indentation in app.py places the button inside the with st.form(): block.
+
+"Denied" for everything? The model is strict. Use the "Probability" gauge to see small improvements (e.g., 20% -> 40%) as you improve the applicant's profile (Higher Wage, Doctorate).
